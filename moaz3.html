@@ -952,8 +952,8 @@ function render(){
   if (G.msgT>0) drawMsg();
 
   ctx.save();
-  ctx.globalAlpha=0.5; ctx.textAlign='left'; ctx.textBaseline='bottom';
-  ctx.font=Math.round(H*0.0125)+'px Tahoma'; ctx.fillStyle='#fff';
+  ctx.globalAlpha=0.62; ctx.textAlign='left'; ctx.textBaseline='bottom';
+  ctx.font='bold '+Math.round(H*0.0165)+'px Tahoma'; ctx.fillStyle='#dbe7ff';
   ctx.fillText(VERSION, W*0.028, H - H*0.010);
   ctx.restore();
 
@@ -1317,23 +1317,41 @@ function drawReady(){
 
 function drawOver(){
   ctx.save();
-  ctx.fillStyle='rgba(6,10,24,0.74)'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(4,8,20,0.82)'; ctx.fillRect(0,0,W,H);
+  const pw = Math.min(W*0.86, 410), ph = Math.min(H*0.47, 440);
+  const px = CX-pw/2, py = H*0.5-ph/2;
+  // لوحة صلبة: مفيش أي حاجة من المشهد بتعدي من وراها
+  ctx.fillStyle='rgba(15,21,36,0.985)';
+  ctx.beginPath(); ctx.roundRect(px,py,pw,ph,26); ctx.fill();
+  ctx.strokeStyle='rgba(255,154,138,0.55)'; ctx.lineWidth=2; ctx.stroke();
+
   ctx.textAlign='center'; ctx.textBaseline='middle';
-  const a = Math.round(Math.min(H*0.040, W*0.070));
-  ctx.font='bold '+a+'px Tahoma';
+  const tfs = Math.round(Math.min(H*0.032, W*0.056));
+  ctx.font='bold '+tfs+'px Tahoma';
   ctx.fillStyle='#ff9a8a';
-  ctx.fillText('\u062e\u0644\u0635\u062a \u0627\u0644\u0644\u0639\u0628\u0629', CX, H*0.20);
-  ctx.font='bold '+Math.round(a*0.80)+'px Tahoma';
+  ctx.fillText('\u062e\u0644\u0635\u062a \u0627\u0644\u0644\u0639\u0628\u0629', CX, py+ph*0.115);
+
+  ctx.font='bold '+Math.round(tfs*0.92)+'px Tahoma';
   ctx.fillStyle='#fff';
-  ctx.fillText('\u0646\u0642\u0627\u0637\u0643: '+G.score, CX, H*0.285);
-  ctx.font=Math.round(a*0.50)+'px Tahoma';
-  ctx.fillStyle='#ffd98a';
-  ctx.fillText('\u0623\u0641\u0636\u0644 \u0646\u062a\u064a\u062c\u0629: '+G.best, CX, H*0.345);
-  const bw = Math.min(W*0.58, 310), bh = Math.min(H*0.070, 60);
-  uiBtn('restart', CX-bw/2, H*0.405, bw, bh, '\u0627\u0644\u0639\u0628 \u062a\u0627\u0646\u064a', {fs: Math.round(bh*0.46)});
-  const bw2 = bw*0.62;
-  uiBtn('home', CX-bw2/2, H*0.405+bh+H*0.022, bw2, bh*0.86, '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629',
-        {fill:'rgba(255,255,255,0.13)', color:'#dbe7ff', stroke:'rgba(255,255,255,0.35)', fs: Math.round(bh*0.36)});
+  ctx.fillText('\u0646\u0642\u0627\u0637\u0643: '+G.score, CX, py+ph*0.245);
+
+  const record = G.score>0 && G.score>=G.best;
+  ctx.font='bold '+Math.round(tfs*0.52)+'px Tahoma';
+  ctx.fillStyle= record ? '#7ef0b0' : '#ffd98a';
+  ctx.fillText(record ? '\u0631\u0642\u0645 \u0642\u064a\u0627\u0633\u064a \u062c\u062f\u064a\u062f!' : '\u0623\u0641\u0636\u0644 \u0646\u062a\u064a\u062c\u0629: '+G.best, CX, py+ph*0.335);
+
+  const bw = pw*0.76, bh = Math.min(ph*0.135, 58), bx = CX-bw/2;
+  uiBtn('restart', bx, py+ph*0.44, bw, bh, '\u0627\u0644\u0639\u0628 \u062a\u0627\u0646\u064a', {fs: Math.round(bh*0.46)});
+  const bw2 = bw*0.66, bh2 = bh*0.88;
+  uiBtn('home', CX-bw2/2, py+ph*0.44+bh+ph*0.045, bw2, bh2, '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629',
+        {fill:'rgba(255,255,255,0.14)', color:'#dbe7ff', stroke:'rgba(255,255,255,0.34)', fs: Math.round(bh2*0.40)});
+
+  const tw = bw*0.48, th = Math.min(ph*0.105, 46), ty = py+ph*0.80;
+  uiBtn('mute', bx, ty, tw, th, AU.muted?'\u0627\u0644\u0635\u0648\u062a: \u0645\u0642\u0641\u0648\u0644':'\u0627\u0644\u0635\u0648\u062a: \u0634\u063a\u0627\u0644',
+        {fill: AU.muted?'rgba(255,255,255,0.10)':'rgba(126,240,176,0.92)', color: AU.muted?'#ffb3a6':'#0d1a12', fs: Math.round(th*0.40)});
+  uiBtn('vib', bx+tw+bw*0.04, ty, tw, th, AU.vib?'\u0627\u0644\u0627\u0647\u062a\u0632\u0627\u0632: \u0634\u063a\u0627\u0644':'\u0627\u0644\u0627\u0647\u062a\u0632\u0627\u0632: \u0645\u0642\u0641\u0648\u0644',
+        {fill: AU.vib?'rgba(126,240,176,0.92)':'rgba(255,255,255,0.10)', color: AU.vib?'#0d1a12':'#ffb3a6', fs: Math.round(th*0.38)});
+
   const ir = Math.max(19, W*0.058);
   uiIcon('mute', W-ir*1.55, ir*1.75, ir, 'mute', !AU.muted);
   ctx.restore();
