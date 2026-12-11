@@ -553,7 +553,7 @@ function nextStage(){
 }
 function stageDone(){
   G.state='stage'; G.stageT=3.4;
-  G.msg='خلصت المرحلة '+(stageIdx+1)+'!'; G.msgT=3.2;
+  G.obs.length=0; G.coins.length=0; G.props.length=0;   // شاشة المرحلة تبقى نضيفة
   vo('stage');
 }
 
@@ -802,6 +802,7 @@ function render(){
   drawConf();
   if (G.state==='run') drawHUD();
   if (G.state==='intro' || G.state==='stage'){
+    ctx.fillStyle='rgba(6,10,24,0.42)'; ctx.fillRect(0,0,W,H);
     const k = G.state==='intro' ? (1 - Math.max(0,G.introT)/2.1) : (1 - Math.max(0,G.stageT)/3.4);
     const pop = Math.min(1, k*3.2);
     drawPortrait(pop, G.state==='intro' ? 'يلا بينا!' : 'خلصت المرحلة!');
