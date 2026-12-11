@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>تطبيقاتنا</title>
+<meta name="description" content="كل تطبيقاتنا في مكان واحد: أحدث نسخة من كل تطبيق، وكل نسخة قديمة محفوظة بلينك تحميل." />
+<meta name="theme-color" content="#080c18" />
+<meta name="color-scheme" content="dark" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="تطبيقاتنا" />
+<meta property="og:title" content="تطبيقاتنا" />
+<meta property="og:description" content="كل تطبيقاتنا في مكان واحد: أحدث نسخة من كل تطبيق، وكل نسخة قديمة محفوظة بلينك تحميل." />
+<meta property="og:url" content="https://rafiq-almuslim-app.github.io/" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230d1426'/%3E%3Crect x='7' y='7' width='7.5' height='7.5' rx='2' fill='%2334d399'/%3E%3Crect x='17.5' y='7' width='7.5' height='7.5' rx='2' fill='%23a78bfa'/%3E%3Crect x='7' y='17.5' width='7.5' height='7.5' rx='2' fill='%23f472b6'/%3E%3Crect x='17.5' y='17.5' width='7.5' height='7.5' rx='2' fill='%2360a5fa'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#080c18;
+    --card:rgba(255,255,255,.045);
+    --line:rgba(255,255,255,.09);
+    --text:#eef2ff;
+    --muted:#94a1c0;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 520px at 100% -8%, rgba(56,189,248,.10), transparent 60%),
+      radial-gradient(760px 460px at -10% 2%, rgba(168,85,247,.12), transparent 58%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Naskh Arabic",Arial,sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+  }
+  a{color:inherit}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px calc(36px + env(safe-area-inset-bottom))}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0 4px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14.5px;letter-spacing:.2px}
+  .brand svg{width:26px;height:26px}
+  .dot{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.14)}
+  .live{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted)}
+  h1{font-size:28px;line-height:1.35;margin:20px 0 8px;font-weight:800}
+  .lead{color:var(--muted);font-size:14px;line-height:1.75;margin:0 0 20px;max-width:36ch}
+  .search{position:relative;margin-bottom:16px}
+  .search input{
+    width:100%;padding:13px 14px 13px 44px;border-radius:14px;border:1px solid var(--line);
+    background:var(--card);color:var(--text);font-size:14.5px;font-family:inherit;outline:none;
+    transition:border-color .15s, background .15s;
+  }
+  .search input::placeholder{color:#6d7a99}
+  .search input:focus{border-color:rgba(96,165,250,.5);background:rgba(255,255,255,.06)}
+  .search svg{position:absolute;left:14px;right:auto;top:13px;width:19px;height:19px;color:#6d7a99}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(157px,1fr));gap:11px}
+  .card{
+    display:flex;flex-direction:column;gap:7px;padding:14px 13px 12px;border-radius:18px;
+    background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+    border:1px solid var(--line);text-decoration:none;
+    transition:transform .14s ease, border-color .14s ease;
+  }
+  .card:active{transform:scale(.975);border-color:rgba(255,255,255,.2)}
+  .ic{
+    width:43px;height:43px;border-radius:13px;display:grid;place-items:center;
+    background:rgba(255,255,255,.07);
+    background:color-mix(in srgb, var(--a) 17%, transparent);
+    color:var(--a);
+    border:1px solid rgba(255,255,255,.07);
+    border-color:color-mix(in srgb, var(--a) 30%, transparent);
+  }
+  .ic svg{width:23px;height:23px}
+  .nm{font-weight:700;font-size:15px;line-height:1.35}
+  .tg{font-size:12.3px;color:var(--muted);line-height:1.5}
+  .ft{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:8px}
+  .chip{
+    font-size:11px;color:#b9c4dd;background:rgba(255,255,255,.06);border:1px solid var(--line);
+    padding:3px 7px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .go{font-size:12px;font-weight:800;color:var(--a)}
+  .note{
+    margin-top:22px;padding:14px 15px;border-radius:16px;border:1px solid var(--line);
+    background:rgba(255,255,255,.025);color:var(--muted);font-size:12.5px;line-height:1.8;
+  }
+  .note b{color:#dbe3f5;font-weight:700}
+  footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:#6d7a99;font-size:11.5px;line-height:1.9}
+  footer a{color:#8ea3c9;text-decoration:none}
+
+  /* detail */
+  .back{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);text-decoration:none;margin:16px 0 14px}
+  .back svg{width:15px;height:15px}
+  .ahead{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+  .ahead .ic{width:56px;height:56px;border-radius:17px;flex:0 0 auto}
+  .ahead .ic svg{width:28px;height:28px}
+  .ahead h2{margin:0;font-size:21px;font-weight:800;line-height:1.3}
+  .ahead p{margin:5px 0 0;font-size:12.7px;color:var(--muted)}
+  .about{font-size:13.2px;color:#b7c2dc;line-height:1.85;margin:0 0 18px}
+  .latest{
+    border-radius:20px;padding:16px;
+    background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+    border:1px solid var(--line);
+  }
+  .lbl{font-size:11px;color:var(--muted);font-weight:800}
+  .vrow{display:flex;align-items:baseline;gap:10px;margin:7px 0 14px;flex-wrap:wrap}
+  .vtag{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+  .vdate{font-size:12.4px;color:var(--muted)}
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:14px;
+    border-radius:14px;font-weight:800;font-size:15px;text-decoration:none;color:#06120b;
+    background:var(--a);
+    background:linear-gradient(180deg, var(--a), color-mix(in srgb, var(--a) 72%, #000));
+    box-shadow:0 8px 22px -12px var(--a);
+  }
+  .cta svg{width:18px;height:18px}
+  .alt{display:flex;gap:9px;margin-top:9px;flex-wrap:wrap}
+  .ghost{
+    flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 12px;
+    border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+    text-decoration:none;font-size:13px;font-weight:700;color:#cfd9ee;
+  }
+  .ghost svg{width:15px;height:15px;opacity:.8}
+  .stable{margin-top:12px;padding:12px 13px;border-radius:14px;border:1px dashed rgba(255,255,255,.14);background:rgba(0,0,0,.18)}
+  .stable .lbl{font-size:10.5px}
+  .stable p{margin:5px 0 0;font-size:11.8px;color:var(--muted);line-height:1.7}
+  .row{display:flex;gap:8px;align-items:center;margin-top:8px}
+  .row code{
+    flex:1;font-size:11px;direction:ltr;text-align:left;color:#c3cfe6;background:rgba(0,0,0,.4);
+    border:1px solid rgba(255,255,255,.07);padding:8px 9px;border-radius:9px;overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  .copy{
+    flex:0 0 auto;padding:8px 11px;border-radius:9px;border:1px solid var(--line);
+    background:rgba(255,255,255,.06);color:#dbe3f5;font-size:11.5px;font-weight:700;
+    font-family:inherit;cursor:pointer;
+  }
+  .copy:active{background:rgba(255,255,255,.12)}
+  h3{font-size:14.5px;margin:26px 0 4px;font-weight:800}
+  .hint{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.7}
+  .hist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+  .hist li{
+    display:flex;gap:10px;align-items:center;justify-content:space-between;
+    padding:12px 13px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);
+  }
+  .hleft{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .htag{font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums}
+  .hmeta{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52vw}
+  .hright{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}
+  .dl{
+    font-size:12px;font-weight:800;color:var(--a);border:1px solid rgba(255,255,255,.12);
+    border-color:color-mix(in srgb, var(--a) 34%, transparent);
+    padding:7px 11px;border-radius:10px;text-decoration:none;white-space:nowrap;
+  }
+  .sz{font-size:10.5px;color:#6d7a99}
+  .empty{color:var(--muted);font-size:13px;padding:18px 0}
+  @media (min-width:620px){
+    h1{font-size:34px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:13px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="11" height="11" rx="3.2" fill="#34d399"/><rect x="18" y="3" width="11" height="11" rx="3.2" fill="#a78bfa"/><rect x="3" y="18" width="11" height="11" rx="3.2" fill="#f472b6"/><rect x="18" y="18" width="11" height="11" rx="3.2" fill="#60a5fa"/></svg>
+      <span>تطبيقاتنا</span>
+    </div>
+    <div class="live"><span class="dot"></span><span id="status">بيتحدّث من GitHub</span></div>
+  </div>
+  <main id="view"></main>
+  <footer>
+    كل النسخ محفوظة على GitHub، ومفيش نسخة بتتمسح لما ننزل تحديث.
+    <br />اللينكات دي ثابتة ومش بتتغير. <a id="orglink" href="https://github.com/rafiq-almuslim-app" target="_blank" rel="noopener">صفحة الحساب على GitHub</a>
+  </footer>
+</div>
+<script>
+const DATA = {"owner":"rafiq-almuslim-app","updated":"2026-12-09","apps":[{"id":"raha","repo":"rafiq-almuslim-app.github.io","name":"راحة وألعاب","tagline":"٧ ألعاب سريعة للاسترخاء والتركيز","desc":"سبع ألعاب كل واحدة بطريقة لعب مختلفة: الجري، البرج، حرب النجوم، ٢٠٤٨، الثعبان، التحليق، والطوب. الصعوبة بتزيد كل ما تتقدّم، وكل لعبة بتحفظ أفضل نتيجة ليك على الجهاز، وبتشتغل من غير إنترنت.","web":"raha.html","webApp":"raha.html","webfirst":true,"webVer":"1.0","accent":"#5eead4","icon":"game","releases":[]},{"id":"makka","repo":"invoice-tracker","name":"مكة لخدمات المحمول","tagline":"فواتير وصيانة المحل في مكان واحد","desc":"تصوير الفاتورة، قراءة الأصناف لوحدها، متابعة الصيانة والمخزن والحساب. بيشتغل من الموقع مباشرة وبيتحدّث لوحده.","web":"https://rafiq-almuslim-app.github.io/invoice-tracker/","webApp":"https://rafiq-almuslim-app.github.io/invoice-tracker/","webfirst":true,"webVer":"6.6","accent":"#34d399","icon":"receipt","releases":[{"tag":"v5.3","name":"مكة لخدمات المحمول v5.3 — تطبيق أندرويد","at":"2026-11-30T01:09:18Z","pre":false,"assets":[{"n":"makka-v5.3.apk","u":"https://github.com/rafiq-almuslim-app/invoice-tracker/releases/download/v5.3/makka-v5.3.apk","s":2164211}]},{"tag":"v4.1","name":"v4.1 - إشعارات محمية","at":"2026-11-27T04:19:22Z","pre":false,"assets":[{"n":"1-makka-invoices-v4.1.apk","u":"https://github.com/rafiq-almuslim-app/invoice-tracker/releases/download/v4.1/1-makka-invoices-v4.1.apk","s":2095416}]},{"tag":"v4.0","name":"v4.0 - إشعارات فورية","at":"2026-11-27T04:01:14Z","pre":false,"assets":[{"n":"1-makka-invoices-v4.apk","u":"https://github.com/rafiq-almuslim-app/invoice-tracker/releases/download/v4.0/1-makka-invoices-v4.apk","s":2095500}]},{"tag":"v3.0","name":"v3.0 - إشعارات الصيانة","at":"2026-11-27T03:27:18Z","pre":false,"assets":[{"n":"1-makka-invoices-v3.apk","u":"https://github.com/rafiq-almuslim-app/invoice-tracker/releases/download/v3.0/1-makka-invoices-v3.apk","s":57906}]},{"tag":"v2.0","name":"مكة لخدمات المحمول 2.0","at":"2026-11-27T00:20:46Z","pre":false,"assets":[{"n":"1-makka-invoices-v2.apk","u":"https://github.com/rafiq-almuslim-app/invoice-tracker/releases/download/v2.0/1-makka-invoices-v2.apk","s":49714}]},{"tag":"v1.0","name":"تطبيق متابعة الفواتير 1.0","at":"2026-11-26T23:17:33Z","pre":false,"assets":[{"n":"1-invoice-tracker.apk","u":"https://github.com/rafiq-almuslim-app/invoice-tracker/releases/download/v1.0/1-invoice-tracker.apk","s":25138}]}]},{"id":"hikayat","repo":"hikayat-gedo-atiyya","name":"حكايات جدو عطية","tagline":"حكاية جديدة كل يوم بصوت جدو عطية","desc":"حكايات أطفال متجددة، كل حكاية على قد سن الطفل، ومعاها فيديوهات القناة.","web":null,"accent":"#a78bfa","icon":"book","releases":[{"tag":"v1.13","name":"حكايات جدو عطية ١.١٣","at":"2026-12-08T01:52:04Z","pre":false,"assets":[{"n":"hikayat-gedo-1.13.apk","u":"https://github.com/rafiq-almuslim-app/hikayat-gedo-atiyya/releases/download/v1.13/hikayat-gedo-1.13.apk","s":26157303}]},{"tag":"v1.12","name":"حكايات جدو عطية ١.١٢","at":"2026-12-08T01:46:36Z","pre":false,"assets":[{"n":"hikayat-gedo-1.12.apk","u":"https://github.com/rafiq-almuslim-app/hikayat-gedo-atiyya/releases/download/v1.12/hikayat-gedo-1.12.apk","s":26069472}]},{"tag":"v1.11","name":"حكايات جدو عطية — النسخة ١.١١","at":"2026-12-08T01:36:42Z","pre":false,"assets":[{"n":"hikayat-gedo-1.11.apk","u":"https://github.com/rafiq-almuslim-app/hikayat-gedo-atiyya/releases/download/v1.11/hikayat-gedo-1.11.apk","s":25047826}]},{"tag":"v1.10","name":"حكايات جدو عطية — النسخة ١.١٠","at":"2026-12-08T00:18:10Z","pre":false,"assets":[{"n":"hikayat-gedo-1.10.apk","u":"https://github.com/rafiq-almuslim-app/hikayat-gedo-atiyya/releases/download/v1.10/hikayat-gedo-1.10.apk","s":24469346}]},{"tag":"v1.9","name":"حكايات جدو عطية — النسخة ١.٩","at":"2026-12-07T23:56:51Z","pre":false,"assets":[{"n":"hikayat-gedo-1.9.apk","u":"https://github.com/rafiq-almuslim-app/hikayat-gedo-atiyya/releases/download/v1.9/hikayat-gedo-1.9.apk","s":24473517}]},{"tag":"v1.8","name":"v1.8","at":"2026-12-06T22:25:35Z","pre":false,"assets":[{"n":"hikayat-gedo-1.8.apk","u":"https://github.com/rafiq-almuslim-app/hikayat-gedo-atiyya/releases/download/v1.8/hikayat-gedo-1.8.apk","s":34425762}]},{"tag":"v1.7","name":"حكايات جدو عطية 1.7","at":"2026-12-06T22:19:19Z","pre":false,"assets":[{"n":"hikayat-gedo-1.7.apk","u":"https://github.com/rafiq-almuslim-app/hikayat-gedo-atiyya/releases/download/v1.7/hikayat-gedo-1.7.apk","s":31351344}]},{"tag":"v1.6","name":"حكايات جدو عطية 1.6","at":"2026-12-06T22:14:03Z","pre":false,"assets":[{"n":"hikayat-gedo-1.6.apk","u":"https://github.com/rafiq-almuslim-app/hikayat-gedo-atiyya/releases/download/v1.6/hikayat-gedo-1.6.apk","s":30916206}]},{"tag":"v1.5","name":"حكايات جدو عطية 1.5","at":"2026-12-06T16:15:25Z","pre":false,"assets":[{"n":"hikayat-gedo-1.5.apk","u":"https://github.com/rafiq-almuslim-app/hikayat-gedo-atiyya/releases/download/v1.5/hikayat-gedo-1.5.apk","s":29557311}]},{"tag":"v1.4","name":"حكايات جدو عطية 1.4","at":"2026-12-06T04:34:19Z","pre":false,"assets":[{"n":"hikayat-gedo-1.4.apk","u":"https://github.com/rafiq-almuslim-app/hikayat-gedo-atiyya/releases/download/v1.4/hikayat-gedo-1.4.apk","s":29557311}]},{"tag":"v1.3","name":"حكايات جدو عطية 1.3","at":"2026-12-06T02:27:13Z","pre":false,"assets":[{"n":"hikayat-gedo-1.3.apk","u":"https://github.com/rafiq-almuslim-app/hikayat-gedo-atiyya/releases/download/v1.3/hikayat-gedo-1.3.apk","s":29557311}]}]},{"id":"rafiq","repo":"raafiq-almuslim","name":"رفيق المسلم","tagline":"قرآن وتلاوات ورقية وأذكار","desc":"مصحف وقراء مرتل ومجود، بحث وتفضيلات، ومشغل بيكمّل في الخلفية.","web":null,"accent":"#e7c36a","icon":"quran","releases":[{"tag":"v2.6-test","name":"2.6-test","at":"2026-12-03T04:07:41Z","pre":true,"assets":[{"n":"raafiq-almuslim.apk","u":"https://github.com/rafiq-almuslim-app/raafiq-almuslim/releases/download/v2.6-test/raafiq-almuslim.apk","s":26248698}]},{"tag":"v2.5-test","name":"2.5-test","at":"2026-12-03T04:02:00Z","pre":true,"assets":[{"n":"raafiq-almuslim.apk","u":"https://github.com/rafiq-almuslim-app/raafiq-almuslim/releases/download/v2.5-test/raafiq-almuslim.apk","s":26248698}]},{"tag":"v2.4-test","name":"2.4-test","at":"2026-11-29T16:48:24Z","pre":true,"assets":[{"n":"raafiq-almuslim.apk","u":"https://github.com/rafiq-almuslim-app/raafiq-almuslim/releases/download/v2.4-test/raafiq-almuslim.apk","s":26248698}]},{"tag":"v2.3-test","name":"رفيق المسلم 2.3-test","at":"2026-11-29T16:09:53Z","pre":true,"assets":[{"n":"raafiq-almuslim.apk","u":"https://github.com/rafiq-almuslim-app/raafiq-almuslim/releases/download/v2.3-test/raafiq-almuslim.apk","s":26248698}]},{"tag":"v2.2-test","name":"رفيق المسلم 2.2-test","at":"2026-11-29T14:53:30Z","pre":true,"assets":[{"n":"raafiq-almuslim.apk","u":"https://github.com/rafiq-almuslim-app/raafiq-almuslim/releases/download/v2.2-test/raafiq-almuslim.apk","s":26248698}]},{"tag":"v2.1-test","name":"رفيق المسلم 2.1-test","at":"2026-11-29T00:24:13Z","pre":true,"assets":[{"n":"raafiq-almuslim.apk","u":"https://github.com/rafiq-almuslim-app/raafiq-almuslim/releases/download/v2.1-test/raafiq-almuslim.apk","s":26248698}]},{"tag":"v2.0-test","name":"رفيق المسلم 2.0-test","at":"2026-11-29T00:17:27Z","pre":true,"assets":[{"n":"raafiq-almuslim.apk","u":"https://github.com/rafiq-almuslim-app/raafiq-almuslim/releases/download/v2.0-test/raafiq-almuslim.apk","s":26248698}]},{"tag":"v1.7","name":"رفيق المسلم 1.7 (اختبار)","at":"2026-11-28T02:53:57Z","pre":true,"assets":[{"n":"raafiq-almuslim.apk","u":"https://github.com/rafiq-almuslim-app/raafiq-almuslim/releases/download/v1.7/raafiq-almuslim.apk","s":24642771}]},{"tag":"v1.5","name":"رفيق المسلم 1.5 (اختبار)","at":"2026-11-27T19:22:38Z","pre":true,"assets":[{"n":"raafiq-almuslim.apk","u":"https://github.com/rafiq-almuslim-app/raafiq-almuslim/releases/download/v1.5/raafiq-almuslim.apk","s":24642690}]},{"tag":"v1.4","name":"رفيق المسلم 1.4 (اختبار)","at":"2026-11-27T15:15:49Z","pre":true,"assets":[{"n":"raafiq-almuslim.apk","u":"https://github.com/rafiq-almuslim-app/raafiq-almuslim/releases/download/v1.4/raafiq-almuslim.apk","s":24642690}]},{"tag":"v1.3","name":"رفيق المسلم 1.3 (اختبار)","at":"2026-11-27T14:34:09Z","pre":true,"assets":[{"n":"raafiq-almuslim.apk","u":"https://github.com/rafiq-almuslim-app/raafiq-almuslim/releases/download/v1.3/raafiq-almuslim.apk","s":24642690}]},{"tag":"v1.2.1","name":"رفيق المسلم 1.2.1 (اختبار)","at":"2026-11-26T22:30:30Z","pre":true,"assets":[{"n":"raafiq-almuslim.apk","u":"https://github.com/rafiq-almuslim-app/raafiq-almuslim/releases/download/v1.2.1/raafiq-almuslim.apk","s":24642690}]},{"tag":"v1.9-test","name":"رفيق المسلم 1.9-test","at":"2026-11-29T00:02:21Z","pre":true,"assets":[{"n":"raafiq-almuslim.apk","u":"https://github.com/rafiq-almuslim-app/raafiq-almuslim/releases/download/v1.9-test/raafiq-almuslim.apk","s":36284353}]},{"tag":"v1.8-test","name":"رفيق المسلم 1.8-test","at":"2026-11-28T23:49:38Z","pre":true,"assets":[{"n":"raafiq-almuslim.apk","u":"https://github.com/rafiq-almuslim-app/raafiq-almuslim/releases/download/v1.8-test/raafiq-almuslim.apk","s":36284353}]}]},{"id":"aghanyna","repo":"aghanyna","name":"أغانينا","tagline":"مكتبة أغاني عربية تسمعها في الخلفية","desc":"أقسام ومطربين وبحث وراديو، والأغاني بتكمّل مع قفل الشاشة.","web":"https://rafiq-almuslim-app.github.io/aghanyna/","accent":"#f472b6","icon":"music","releases":[{"tag":"v1.0","name":"أغانينا 1.0 - نسخة الأندرويد","at":"2026-12-08T04:02:20Z","pre":false,"assets":[{"n":"aghanyna.apk","u":"https://github.com/rafiq-almuslim-app/aghanyna/releases/download/v1.0/aghanyna.apk","s":45889}]}]},{"id":"mothakra","repo":"mothakra-abtal","name":"مذاكرة الأبطال","tagline":"مذاكرة الأطفال بالأزهري بشكل ممتع","desc":"صوّر صفحة الدرس، يطلع ملخص ومخطط وأسئلة، ومعاه متابعة الحفظ والمهام.","web":"https://rafiq-almuslim-app.github.io/mothakra-abtal/","accent":"#60a5fa","icon":"study","releases":[{"tag":"v0.7","name":"مذاكرة الأبطال 0.7 (بدون مفتاح في الكود)","at":"2026-11-30T03:08:18Z","pre":false,"assets":[{"n":"11-mothakra-abtal.apk","u":"https://github.com/rafiq-almuslim-app/mothakra-abtal/releases/download/v0.7/11-mothakra-abtal.apk","s":447142}]},{"tag":"v0.6","name":"مذاكرة الأبطال 0.6 (مخطط المذاكرة)","at":"2026-11-29T14:53:12Z","pre":false,"assets":[{"n":"1-mothakra-abtal.apk","u":"https://github.com/rafiq-almuslim-app/mothakra-abtal/releases/download/v0.6/1-mothakra-abtal.apk","s":524966}]},{"tag":"v0.5","name":"مذاكرة الأبطال 0.5 (كاميرا + معرض)","at":"2026-11-29T03:06:02Z","pre":false,"assets":[{"n":"1-mothakra-abtal.apk","u":"https://github.com/rafiq-almuslim-app/mothakra-abtal/releases/download/v0.5/1-mothakra-abtal.apk","s":524966}]},{"tag":"v0.4","name":"مذاكرة الأبطال 0.4 (القرآن: متابع الحفظ + تسميع مبدئي)","at":"2026-11-28T19:12:46Z","pre":false,"assets":[{"n":"1-mothakra-abtal.apk","u":"https://github.com/rafiq-almuslim-app/mothakra-abtal/releases/download/v0.4/1-mothakra-abtal.apk","s":520870}]},{"tag":"v0.3","name":"مذاكرة الأبطال 0.3 (أسئلة امتحان + مهام العيلة)","at":"2026-11-28T18:45:36Z","pre":false,"assets":[{"n":"1-mothakra-abtal.apk","u":"https://github.com/rafiq-almuslim-app/mothakra-abtal/releases/download/v0.3/1-mothakra-abtal.apk","s":74406}]},{"tag":"v0.2","name":"مذاكرة الأبطال 0.2 (إصلاح الصوت)","at":"2026-11-28T18:42:54Z","pre":false,"assets":[{"n":"1-mothakra-abtal.apk","u":"https://github.com/rafiq-almuslim-app/mothakra-abtal/releases/download/v0.2/1-mothakra-abtal.apk","s":70310}]},{"tag":"v0.1","name":"مذاكرة الأبطال 0.1 (نموذج أولي)","at":"2026-11-28T18:17:45Z","pre":false,"assets":[{"n":"1-mothakra-abtal.apk","u":"https://github.com/rafiq-almuslim-app/mothakra-abtal/releases/download/v0.1/1-mothakra-abtal.apk","s":70310}]}]},{"id":"waraqak","repo":"waraqak","name":"ورقك في جيبك","tagline":"مستنداتك مشفرة على الموبايل","desc":"صوّر الشهادات والعقود والضمانات، متخزنة مشفرة على الجهاز بس، مع تنبيه قبل انتهاء الضمان.","web":null,"accent":"#2dd4bf","icon":"lock","releases":[{"tag":"v1.0","name":"ورقك في جيبك 1.0","at":"2026-12-05T16:43:34Z","pre":false,"assets":[{"n":"waraqak-1.0.apk","u":"https://github.com/rafiq-almuslim-app/waraqak/releases/download/v1.0/waraqak-1.0.apk","s":232982}]}]},{"id":"alaqad","repo":"alaqad-elfloos","name":"على قد الفلوس","tagline":"أكل مصري في حدود ميزانيتك","desc":"اكتب الميزانية وعدد أفراد البيت، يطلعلك أكلات وخطة أسبوع في حدود اللي معاك.","web":null,"accent":"#fbbf24","icon":"wallet","releases":[{"tag":"v1.3.1","name":"v1.3.1","at":"2026-12-05T22:30:42Z","pre":false,"assets":[{"n":"alaqad-elfloos.apk","u":"https://github.com/rafiq-almuslim-app/alaqad-elfloos/releases/download/v1.3.1/alaqad-elfloos.apk","s":369870}]},{"tag":"v1.3","name":"v1.3","at":"2026-12-05T22:27:54Z","pre":false,"assets":[{"n":"alaqad-elfloos.apk","u":"https://github.com/rafiq-almuslim-app/alaqad-elfloos/releases/download/v1.3/alaqad-elfloos.apk","s":369870}]},{"tag":"v1.2","name":"v1.2","at":"2026-12-05T18:50:30Z","pre":false,"assets":[{"n":"alaqad-elfloos.apk","u":"https://github.com/rafiq-almuslim-app/alaqad-elfloos/releases/download/v1.2/alaqad-elfloos.apk","s":369870}]},{"tag":"v1.1","name":"على قد الفلوس 1.1","at":"2026-12-05T16:47:34Z","pre":false,"assets":[{"n":"alaqad-elfloos.apk","u":"https://github.com/rafiq-almuslim-app/alaqad-elfloos/releases/download/v1.1/alaqad-elfloos.apk","s":365736}]},{"tag":"v1.0","name":"على قد الفلوس 1.0","at":"2026-12-05T16:39:45Z","pre":false,"assets":[{"n":"alaqad-elfloos.apk","u":"https://github.com/rafiq-almuslim-app/alaqad-elfloos/releases/download/v1.0/alaqad-elfloos.apk","s":361579}]}]},{"id":"qabl","repo":"qabl-ma-tishtri","name":"قبل ما تشتري","tagline":"أحسن موبايل في حدود فلوسك","desc":"اكتب ميزانيتك، يطلعلك أحسن الموبايلات بأسعار السوق المصري، وتقدر تحفظ اللي يعجبك.","web":null,"accent":"#818cf8","icon":"tag","releases":[{"tag":"v2.3.1","name":"v2.3.1 — المواصفات الكاملة والصورة في صفحة التفاصيل + تحديث الأسعار شغال","at":"2026-12-07T14:31:14Z","pre":false,"assets":[{"n":"qabl-ma-tishtri-v2.apk","u":"https://github.com/rafiq-almuslim-app/qabl-ma-tishtri/releases/download/v2.3.1/qabl-ma-tishtri-v2.apk","s":6644136}]}]}]};
+
+const ICONS = {
+  receipt:'<path d="M7 3h10a1 1 0 0 1 1 1v16l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1Z"/><path d="M9.5 8.5h5M9.5 12.5h5"/>',
+  book:'<path d="M4 5.8A2.8 2.8 0 0 1 6.8 3H19v18H6.8A2.8 2.8 0 0 1 4 18.2V5.8Z"/><path d="M8.2 3v18"/>',
+  quran:'<path d="M4 5.8A2.8 2.8 0 0 1 6.8 3H19v18H6.8A2.8 2.8 0 0 1 4 18.2V5.8Z"/><path d="M12 7.6l1 2.2 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3Z"/>',
+  music:'<circle cx="6.6" cy="17.4" r="2.4"/><circle cx="16.6" cy="15.4" r="2.4"/><path d="M9 17.4V6.2l10-2v11.2"/>',
+  study:'<path d="M4 20h4L18.2 9.8a2.7 2.7 0 0 0-3.9-3.9L4 16v4Z"/><path d="M13.4 6.9l3.7 3.7"/>',
+  lock:'<rect x="4.6" y="10" width="14.8" height="10.4" rx="2.6"/><path d="M8.2 10V7.6a3.8 3.8 0 0 1 7.6 0V10"/>',
+  wallet:'<path d="M3.6 8.6A2.6 2.6 0 0 1 6.2 6h12.2a2.2 2.2 0 0 1 2.2 2.2v8.6a2.2 2.2 0 0 1-2.2 2.2H6.2a2.6 2.6 0 0 1-2.6-2.6V8.6Z"/><path d="M16.4 12.6h1.6"/>',
+  tag:'<path d="M12.7 3.6H20v7.3l-8.6 8.6a2 2 0 0 1-2.8 0l-4.5-4.5a2 2 0 0 1 0-2.8l8.6-8.6Z"/><circle cx="16.7" cy="6.9" r="1.2"/>',
+  download:'<path d="M12 4v11"/><path d="M7.6 11.2 12 15.6l4.4-4.4"/><path d="M4.5 19.5h15"/>',
+  globe:'<circle cx="12" cy="12" r="8.4"/><path d="M3.8 12h16.4"/><path d="M12 3.6c2.3 2.4 3.4 5.3 3.4 8.4s-1.1 6-3.4 8.4c-2.3-2.4-3.4-5.3-3.4-8.4s1.1-6 3.4-8.4Z"/>',
+  back:'<path d="M10 5l7 7-7 7"/>',
+  game:'<rect x="2.6" y="7.6" width="18.8" height="8.8" rx="4.4"/><path d="M7.4 12h2.6M8.7 10.7v2.6"/><circle cx="15.2" cy="11.2" r=".95"/><circle cx="17.4" cy="13.2" r=".95"/>'
+};
+
+const APPS = DATA.apps;
+const view = document.getElementById('view');
+const statusEl = document.getElementById('status');
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function icon(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[k]||'')+'</svg>';}
+function fmtSize(b){if(!b)return '';return b>=1048576?(b/1048576).toFixed(1)+' ميجا':Math.max(1,Math.round(b/1024))+' كيلو';}
+const AR_DATE = new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+function fmtDate(iso){if(!iso)return '';const d=new Date(iso);return isNaN(d)?'':AR_DATE.format(d);}
+function stableOf(a){return (a.releases||[]).find(x=>!x.pre)||null;}
+function appById(id){return APPS.find(a=>a.id===id);}
+
+function renderHome(){
+  const cards = APPS.map(a=>{
+    const l = stableOf(a) || (a.releases||[])[0] || null;
+    const ver = a.webfirst ? (a.webVer||'') : (l ? l.tag : '');
+    const go = a.webfirst ? 'افتح' : 'تحميل';
+    return '<a class="card" href="#/app/'+a.id+'" style="--a:'+a.accent+'">'
+      + '<span class="ic">'+icon(a.icon)+'</span>'
+      + '<span class="nm">'+esc(a.name)+'</span>'
+      + '<span class="tg">'+esc(a.tagline)+'</span>'
+      + '<span class="ft"><span class="chip">'+esc(ver||'لسه')+'</span><span class="go">'+go+'</span></span>'
+      + '</a>';
+  }).join('');
+  view.innerHTML =
+    '<h1>كل تطبيقاتنا في مكان واحد</h1>'
+    + '<p class="lead">آخر نسخة من كل تطبيق على طول، وكل نسخة قديمة محفوظة بتاريخها ولينك تحميلها. مفيش لينك بيضيع.</p>'
+    + '<div class="search"><input id="q" type="search" inputmode="search" placeholder="دوّر على تطبيق" aria-label="بحث" autocomplete="off" />'
+    + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></div>'
+    + '<div class="grid" id="grid">'+cards+'</div>'
+    + '<div class="note"><b>لو الموبايل وقف التثبيت:</b> اختار «تثبيت مع ذلك» أو فعّل السماح بالتثبيت من مصادر غير معروفة. التطبيقات مش على متجر، فالتنبيه ده طبيعي.</div>';
+  const q = document.getElementById('q');
+  q.addEventListener('input',()=>{
+    const t=q.value.trim().toLowerCase();
+    document.querySelectorAll('#grid .card').forEach(c=>{
+      c.style.display = !t || c.textContent.toLowerCase().includes(t) ? '' : 'none';
+    });
+  });
+}
+
+function historyList(a){
+  const rows = (a.releases||[]).map(r=>{
+    const items = (r.assets&&r.assets.length?r.assets:[null]);
+    return items.map((as,i)=>'<li style="--a:'+a.accent+'">'
+      + '<div class="hleft"><span class="htag">'+esc(r.tag)+(i===0?'':' · '+esc(as?as.n:''))+'</span>'
+      + '<span class="hmeta">'+fmtDate(r.at)+(r.name && r.name!==r.tag ? ' · <bdi>'+esc(r.name)+'</bdi>' : '')+'</span></div>'
+      + '<div class="hright">'+(as?'<a class="dl" href="'+esc(as.u)+'">تحميل</a><span class="sz">'+fmtSize(as.s)+'</span>':'<span class="sz">بدون ملف</span>')+'</div>'
+      + '</li>').join('');
+  }).join('');
+  return rows ? '<ul class="hist">'+rows+'</ul>' : '<div class="empty">لسه مفيش إصدارات.</div>';
+}
+
+function renderApp(id){
+  const a = appById(id);
+  if(!a){ location.hash = '#/'; return; }
+  const stable = stableOf(a);
+  const l = stable || (a.releases||[])[0] || null;
+  const asset = l && l.assets && l.assets[0];
+  const latestPage = 'https://github.com/'+DATA.owner+'/'+a.repo+'/releases/latest';
+
+  let head = '<a class="back" href="#/">'+icon('back')+'<span>كل التطبيقات</span></a>'
+    + '<div class="ahead" style="--a:'+a.accent+'"><span class="ic">'+icon(a.icon)+'</span>'
+    + '<div><h2>'+esc(a.name)+'</h2><p>'+esc(a.tagline)+'</p></div></div>'
+    + '<p class="about">'+esc(a.desc)+'</p>';
+
+  let main = '';
+
+  if(a.webfirst && a.webApp){
+    main += '<div class="latest" style="--a:'+a.accent+'">'
+      + '<div class="lbl">أحدث نسخة</div>'
+      + '<div class="vrow"><span class="vtag">'+esc(a.webVer||'')+'</span><span class="vdate">نسخة الويب · بتتحدّث لوحدها</span></div>'
+      + '<a class="cta" href="'+esc(a.webApp)+'" target="_blank" rel="noopener">'+icon('globe')+'<span>افتح التطبيق</span></a>'
+      + '<div class="stable"><div class="lbl">لينك التطبيق الثابت</div>'
+      + '<p>ده اللينك اللي بيفضل صح لوحده: أي تعديل بنعمله بيوصلك على طول من غير تحميل ولا تحديث.</p>'
+      + '<div class="row"><code>'+esc(a.webApp)+'</code><button class="copy" data-copy="'+esc(a.webApp)+'">نسخ</button></div>'
+      + '</div></div>';
+    if((a.releases||[]).length){
+      main += '<h3>نسخ الأندرويد (APK)</h3>'
+        + '<p class="hint">نسخ الـAPK القديمة محفوظة هنا كمرجع. النسخة الشغالة هي اللي فوق على الويب.</p>'
+        + historyList(a);
+    }
+  } else if(l && asset){
+    const isTest = !stable;
+    main += '<div class="latest" style="--a:'+a.accent+'">'
+      + '<div class="lbl">'+(isTest?'أحدث نسخة · اختبار':'أحدث إصدار')+'</div>'
+      + '<div class="vrow"><span class="vtag">'+esc(l.tag)+'</span><span class="vdate">'+fmtDate(l.at)+' · '+fmtSize(asset.s)+'</span></div>'
+      + '<a class="cta" href="'+esc(asset.u)+'">'+icon('download')+'<span>تحميل '+esc(l.tag)+' (APK)</span></a>'
+      + (a.web ? '<div class="alt"><a class="ghost" href="'+esc(a.web)+'" target="_blank" rel="noopener">'+icon('globe')+'<span>افتح نسخة الويب</span></a></div>' : '')
+      + (isTest
+          ? '<div class="stable"><div class="lbl">نسخة اختبار</div><p>النسخ المنشورة للتطبيق ده كلها نسخ اختبار، فمفيش نسخة مستقرة لحد دلوقتي. أول ما ننزل نسخة مستقرة هتظهر هنا لوحدها.</p></div>'
+          : '<div class="stable"><div class="lbl">لينك ثابت لآخر إصدار</div>'
+            + '<p>ده اللينك اللي بيفضل صح لوحده: كل ما ننزل نسخة جديدة بيفتح آخر واحدة لوحده.</p>'
+            + '<div class="row"><code>'+esc(latestPage)+'</code><button class="copy" data-copy="'+esc(latestPage)+'">نسخ</button></div>'
+            + '</div>')
+      + '</div>';
+    main += '<h3>سجل الإصدارات</h3>'
+      + '<p class="hint">كل نسخة نزلت محفوظة هنا. أي واحدة تقدر ترجعلها لو حصلت مشكلة في الجديدة.</p>'
+      + historyList(a);
+  } else {
+    main += '<div class="note">مفيش نسخة منزّلة للتطبيق ده لحد دلوقتي.</div>';
+  }
+
+  view.innerHTML = head + main;
+  window.scrollTo(0,0);
+}
+
+function route(){
+  const h = location.hash.replace(/^#\/?/,'');
+  if(h.indexOf('app/')===0) renderApp(h.slice(4));
+  else { renderHome(); window.scrollTo(0,0); }
+}
+
+document.addEventListener('click',e=>{
+  const b = e.target.closest('[data-copy]');
+  if(!b) return;
+  const txt = b.getAttribute('data-copy');
+  const done = ()=>{const o=b.textContent;b.textContent='تم النسخ';setTimeout(()=>b.textContent=o,1400);};
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,done); }
+  else { const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(_){}document.body.removeChild(t);done(); }
+});
+
+async function refresh(){
+  try{
+    const res = await Promise.all(APPS.map(a=>
+      fetch('https://api.github.com/repos/'+DATA.owner+'/'+a.repo+'/releases?per_page=100',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'})
+        .then(r=>r.ok?r.json():null).catch(()=>null)
+    ));
+    let ok = 0;
+    res.forEach((rels,i)=>{
+      if(!Array.isArray(rels)) return;
+      ok++;
+      APPS[i].releases = rels.filter(r=>!r.draft).map(r=>({
+        tag:r.tag_name||'', name:(r.name||r.tag_name||'').trim(), at:r.published_at||'', pre:!!r.prerelease,
+        assets:(r.assets||[]).map(x=>({n:x.name,u:x.browser_download_url,s:x.size||0}))
+      }));
+    });
+    await Promise.all(APPS.filter(a=>a.webfirst&&a.webApp).map(async a=>{
+      try{
+        const r = await fetch(a.webApp,{cache:'no-store'});
+        const t = await r.text();
+        const m = t.match(/name=["']appver["'][^>]*content=["']([^"']+)["']/i) || t.match(/content=["']([^"']+)["'][^>]*name=["']appver["']/i);
+        if(m && m[1]) a.webVer = m[1];
+      }catch(_){}
+    }));
+    if(ok){ route(); statusEl.textContent = 'محدّث دلوقتي'; }
+    else { route(); statusEl.textContent = 'عرض آخر نسخة محفوظة'; }
+  }catch(e){ statusEl.textContent = 'عرض آخر نسخة محفوظة'; }
+}
+
+window.addEventListener('hashchange',route);
+route();
+refresh();
+</script>
+</body>
+</html>
