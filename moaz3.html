@@ -884,12 +884,12 @@ function drawGedo(t){
   if (G.gedoT<=0 || !CH.gedo) return;
   const im = CH.gedo;
   const k = 1 - Math.max(0,G.gedoT)/3.8;
-  const inK = Math.min(1, k*4.2);
+  const inK = Math.min(1, k*8);
   const outK = Math.max(0, Math.min(1, G.gedoT/0.55));
   const a = Math.min(inK, outK);
   const h = Math.min(H*0.315, W*0.56);
   const w = h*(im.width/im.height);
-  const baseY = PY + H*0.012;
+  const baseY = PY - H*0.020;
   const x = W*0.030 + w*0.5 + (1-inK)*(-w*0.85);
   ctx.save();
   ctx.globalAlpha = Math.max(0,a);
@@ -899,9 +899,9 @@ function drawGedo(t){
   ctx.fillStyle=gr; ctx.beginPath(); ctx.ellipse(x,cy,w*1.0,h*0.72,0,0,7); ctx.fill();
   ctx.drawImage(im, x-w/2, baseY-h+Math.sin(t*4)*h*0.012, w, h);
   ctx.textAlign='center'; ctx.textBaseline='top';
-  ctx.font='bold '+Math.round(H*0.019)+'px Tahoma';
+  ctx.font='bold '+Math.round(H*0.017)+'px Tahoma';
   ctx.fillStyle='#ffd98a';
-  ctx.fillText('جدو عطية', x, baseY+Math.round(H*0.004));
+  ctx.fillText('جدو عطية', x, baseY+Math.round(H*0.006));
   ctx.restore();
 }
 function drawPlayer(t){
