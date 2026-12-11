@@ -63,6 +63,7 @@ function loadChars(){
 }
 const VO = {};
 function vo(name){
+  if (AU.muted) return;
   try{
     let a = VO[name];
     if (!a){ a = VO[name] = new Audio('data:audio/mpeg;base64,'+VO_B64[name]); a.preload='auto'; }
@@ -75,7 +76,7 @@ const cv = document.getElementById('c');
 const ctx = cv.getContext('2d', { alpha:false });
 let W=0,H=0,DPR=1,CX=0,HY=0,PY=0,LW=0,BASE=0;
 
-const VERSION = 'v6';
+const VERSION = 'v7';
 const K = 5.2;                      // depth falloff
 const D_FAR = 7.0;                  // spawn depth
 const sc = d => 1/(1+d*K);
@@ -430,13 +431,20 @@ function loadAtlas(cb){
 }
 
 /* ================= صوت مُصنَّع ================= */
-const AU = { ctx:null, on:true };
+const AU = { ctx:null, on:true,
+  muted: LS.get('moaz3_mute','0')==='1',
+  vib:   LS.get('moaz3_vib','1')!=='0' };
+function setMute(m){
+  AU.muted = !!m; LS.set('moaz3_mute', AU.muted?'1':'0');
+  if (AU.muted){ try{ for (const k in VO){ if (VO[k]) VO[k].pause(); } }catch(e){} }
+}
+function haptic(p){ if (AU.vib && navigator.vibrate){ try{ navigator.vibrate(p); }catch(e){} } }
 function audioInit(){
   if (AU.ctx) return;
   try { AU.ctx = new (window.AudioContext||window.webkitAudioContext)(); } catch(e){ AU.on=false; }
 }
 function beep(f0,f1,dur,type,vol){
-  if(!AU.on||!AU.ctx) return;
+  if(!AU.on||!AU.ctx||AU.muted) return;
   const t = AU.ctx.currentTime, o = AU.ctx.createOscillator(), g = AU.ctx.createGain();
   o.type = type||'sine'; o.frequency.setValueAtTime(f0,t);
   o.frequency.exponentialRampToValueAtTime(Math.max(40,f1), t+dur);
@@ -452,7 +460,8 @@ const SFX = {
   hit(){ beep(180,60,0.30,'sawtooth',0.22); },
   shield(){ beep(660,880,0.14,'triangle',0.12); setTimeout(()=>beep(990,1180,0.18,'triangle',0.11),110); setTimeout(()=>beep(1320,1560,0.26,'sine',0.10),230); },
   absorb(){ beep(430,240,0.20,'square',0.13); setTimeout(()=>beep(1400,900,0.16,'sine',0.10),70); },
-  cheer(){ beep(880,1240,0.10,'triangle',0.06); setTimeout(()=>beep(1240,1660,0.12,'triangle',0.05),90); }
+  cheer(){ beep(880,1240,0.10,'triangle',0.06); setTimeout(()=>beep(1240,1660,0.12,'triangle',0.05),90); },
+  tap(){ beep(720,980,0.05,'sine',0.06); }
 };
 
 /* ================= حالة اللعبة ================= */
@@ -514,6 +523,68 @@ function spawnCoins(){
   for(let i=0;i<n;i++) G.coins.push({ lane, d:D_FAR + i*0.42, kind, got:false, ph:Math.random()*6.28 });
 }
 
+/* ================= أزرار الواجهة ================= */
+let UIHIT = [];
+function uiBtn(id, x, y, w, h, label, opts){
+  opts = opts || {};
+  const r = Math.min(h*0.34, 18);
+  ctx.save();
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
+  ctx.fillStyle = opts.fill || '#ffd98a'; ctx.fill();
+  if (opts.stroke){ ctx.strokeStyle = opts.stroke; ctx.lineWidth = 2; ctx.stroke(); }
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillStyle = opts.color || '#12182a';
+  ctx.font = 'bold '+Math.round(opts.fs || h*0.46)+'px Tahoma';
+  ctx.fillText(label, x+w/2, y+h/2+1);
+  ctx.restore();
+  UIHIT.push({id:id, x:x, y:y, w:w, h:h});
+}
+function uiIcon(id, cx, cy, r, kind, on){
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7);
+  ctx.fillStyle='rgba(8,14,28,0.55)'; ctx.fill();
+  ctx.strokeStyle = (kind==='mute' && !on) ? 'rgba(255,140,120,0.85)' : 'rgba(255,255,255,0.42)';
+  ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle='#fff';
+  if (kind==='pause'){
+    const w=r*0.22, h=r*0.80;
+    ctx.fillRect(cx-r*0.36, cy-h/2, w, h);
+    ctx.fillRect(cx+r*0.14, cy-h/2, w, h);
+  } else if (kind==='mute'){
+    ctx.beginPath();
+    ctx.moveTo(cx-r*0.44, cy-r*0.17); ctx.lineTo(cx-r*0.20, cy-r*0.17);
+    ctx.lineTo(cx+r*0.06, cy-r*0.44); ctx.lineTo(cx+r*0.06, cy+r*0.44);
+    ctx.lineTo(cx-r*0.20, cy+r*0.17); ctx.lineTo(cx-r*0.44, cy+r*0.17);
+    ctx.closePath(); ctx.fill();
+    if (!on){
+      ctx.strokeStyle='#ff8f7a'; ctx.lineWidth=Math.max(2, r*0.13);
+      ctx.beginPath(); ctx.moveTo(cx+r*0.16,cy-r*0.30); ctx.lineTo(cx+r*0.54,cy+r*0.30);
+      ctx.moveTo(cx+r*0.54,cy-r*0.30); ctx.lineTo(cx+r*0.16,cy+r*0.30); ctx.stroke();
+    } else {
+      ctx.strokeStyle='#fff'; ctx.lineWidth=Math.max(2, r*0.10);
+      ctx.beginPath(); ctx.arc(cx+r*0.10, cy, r*0.34, -0.85, 0.85); ctx.stroke();
+    }
+  }
+  ctx.restore();
+  UIHIT.push({id:id, x:cx-r*1.35, y:cy-r*1.35, w:r*2.7, h:r*2.7});
+}
+function hitUI(x,y){
+  for (let i=UIHIT.length-1;i>=0;i--){
+    const b=UIHIT[i];
+    if (x>=b.x && x<=b.x+b.w && y>=b.y && y<=b.y+b.h) return b.id;
+  }
+  return null;
+}
+function uiAction(id){
+  SFX.tap();
+  if (id==='play' || id==='restart') { start(); return; }
+  if (id==='pause')  { pauseGame(); return; }
+  if (id==='resume') { resumeGame(); return; }
+  if (id==='home')   { goHome(); return; }
+  if (id==='mute')   { setMute(!AU.muted); return; }
+  if (id==='vib')    { AU.vib = !AU.vib; LS.set('moaz3_vib', AU.vib?'1':'0'); haptic(30); return; }
+}
+
 /* ================= المدخلات ================= */
 let touchS = null;
 function onDown(x,y){ touchS = {x,y,t:performance.now()}; audioInit(); }
@@ -521,6 +592,8 @@ function onUp(x,y){
   if(!touchS) return;
   const dx = x-touchS.x, dy = y-touchS.y, dt = performance.now()-touchS.t;
   touchS = null;
+  const hit = hitUI(x,y);
+  if (hit){ uiAction(hit); return; }
   if (G.state!=='run'){
     if ((G.state==='ready' || (G.state==='over' && G.overT<=0)) && dt<600) start();
     return;
@@ -559,6 +632,8 @@ window.addEventListener('keydown', e=>{
   else if (e.key==='ArrowDown'){ if(G.state==='run') slide(); }
   if(e.key.startsWith('Arrow')||e.key===' ') e.preventDefault();
 });
+document.addEventListener('visibilitychange', ()=>{ if (document.hidden) pauseGame(); });
+window.addEventListener('blur', ()=>{ pauseGame(); });
 window.addEventListener('resize', ()=>{ resize(); });
 window.addEventListener('orientationchange', ()=>setTimeout(resize,180));
 
@@ -578,10 +653,21 @@ function nextStage(){
   G.state='run';
   G.speedBase = Math.min(19, G.speedBase + 1.2);
 }
+function pauseGame(){
+  if (G.state!=='run' && G.state!=='intro' && G.state!=='stage') return;
+  G.prevState = G.state; G.state='pause';
+}
+function resumeGame(){
+  if (G.state!=='pause') return;
+  G.state = G.prevState || 'run'; G.last = performance.now();
+}
+function goHome(){
+  reset(); G.state='ready';
+}
 function stageDone(){
   G.state='stage'; G.stageT=3.4;
   G.obs.length=0; G.coins.length=0; G.props.length=0;   // شاشة المرحلة تبقى نضيفة
-  vo('stage');
+  vo('stage'); haptic([0,45,70,45]);
 }
 
 /* ================= تحديث ================= */
@@ -589,6 +675,7 @@ function update(dt){
   G.t += dt;
   if (G.msgT>0) G.msgT -= dt;
   if (G.state==='over' && G.overT>0) G.overT -= dt;
+  if (G.state==='pause') return;
   if (G.flash>0) G.flash -= dt*1.6;
   if (G.shake>0) G.shake -= dt;
   if (G.cheerT>0) G.cheerT -= dt;
@@ -675,9 +762,9 @@ function update(dt){
             // الدرع بيمتص الضربة ويستهلك شحنة — مفيش قلب بيضيع
             G.shieldHit--;
             if (G.shieldHit<=0){ G.shield = 0; G.flash = 0.42; } else { G.flash = 0.28; }
-            G.shake = 0.22; SFX.absorb(); shieldBurst(o.lane);
+            G.shake = 0.22; SFX.absorb(); haptic(25); shieldBurst(o.lane);
           } else {
-            G.lives--; G.inv = 1.15; G.shake = 0.45; SFX.hit(); vo('fall');
+            G.lives--; G.inv = 1.15; G.shake = 0.45; SFX.hit(); haptic(70); vo('fall');
             if (G.lives<=0) gameOver();
           }
         }
@@ -738,6 +825,7 @@ function drawSprite(idx, x, y, h, alpha){
 }
 
 function render(){
+  UIHIT.length = 0;
   const t = performance.now()/1000;
   ctx.setTransform(DPR,0,0,DPR,0,0);
 
@@ -871,6 +959,7 @@ function render(){
 
   if (G.state==='ready') drawReady();
   if (G.state==='over') drawOver();
+  if (G.state==='pause') drawPause();
 }
 
 const CONF_COLORS=['#ffd166','#ef476f','#06d6a0','#4cc9f0','#f78c6b','#ffffff'];
@@ -1120,6 +1209,11 @@ function drawHUD(){
   ctx.fillStyle='rgba(255,255,255,0.92)';
   ctx.fillText(Math.round(G.dist-G.stageStart)+' / '+G.stageLen+' م · الإجمالي '+Math.round(G.dist)+' م', CX, py+ph+H*0.007);
   ctx.restore();
+
+  // أزرار الكورنر: إيقاف مؤقت + كتم
+  const ir = Math.max(19, W*0.058);
+  uiIcon('pause', W-ir*1.55, H-ir*1.75, ir, 'pause', true);
+  uiIcon('mute',  W-ir*3.25, H-ir*1.75, ir, 'mute', !AU.muted);
 }
 
 function drawMsg(){
@@ -1208,12 +1302,16 @@ function drawReady(){
   ctx.fillStyle='#ffd98a';
   ctx.fillText('\u0623\u0641\u0636\u0644 \u0646\u062a\u064a\u062c\u0629: '+G.best, CX, H*0.425);
 
-  const pulse = 0.62+0.38*Math.sin(performance.now()/320);
+  const bw = Math.min(W*0.56, 300), bh = Math.min(H*0.072, 62);
+  uiBtn('play', CX-bw/2, H*0.475, bw, bh, '\u0627\u0644\u0639\u0628', {fs: Math.round(bh*0.48)});
+  const pulse = 0.55+0.45*Math.sin(performance.now()/340);
   ctx.globalAlpha = pulse;
-  ctx.font='bold '+Math.round(Math.min(H*0.026, W*0.046))+'px Tahoma';
-  ctx.fillStyle='#7ef0b0';
-  ctx.fillText('\u0627\u0644\u0645\u0633 \u0644\u0644\u0628\u062f\u0621', CX, H*0.505);
+  ctx.font=Math.round(Math.min(H*0.018, W*0.032))+'px Tahoma';
+  ctx.fillStyle='#cfe0ff';
+  ctx.fillText('\u0623\u0648 \u0627\u0644\u0645\u0633 \u0641\u064a \u0623\u064a \u0645\u0643\u0627\u0646', CX, H*0.575);
   ctx.globalAlpha = 1;
+  const ir = Math.max(19, W*0.058);
+  uiIcon('mute', W-ir*1.55, ir*1.75, ir, 'mute', !AU.muted);
   ctx.restore();
 }
 
@@ -1231,11 +1329,45 @@ function drawOver(){
   ctx.font=Math.round(a*0.50)+'px Tahoma';
   ctx.fillStyle='#ffd98a';
   ctx.fillText('\u0623\u0641\u0636\u0644 \u0646\u062a\u064a\u062c\u0629: '+G.best, CX, H*0.345);
-  const pulse = 0.62+0.38*Math.sin(performance.now()/320);
-  ctx.globalAlpha=pulse;
-  ctx.font='bold '+Math.round(a*0.64)+'px Tahoma';
-  ctx.fillStyle='#7ef0b0';
-  ctx.fillText('\u0627\u0644\u0645\u0633 \u0644\u0644\u0639\u0628 \u062a\u0627\u0646\u064a', CX, H*0.445);
+  const bw = Math.min(W*0.58, 310), bh = Math.min(H*0.070, 60);
+  uiBtn('restart', CX-bw/2, H*0.405, bw, bh, '\u0627\u0644\u0639\u0628 \u062a\u0627\u0646\u064a', {fs: Math.round(bh*0.46)});
+  const bw2 = bw*0.62;
+  uiBtn('home', CX-bw2/2, H*0.405+bh+H*0.022, bw2, bh*0.86, '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629',
+        {fill:'rgba(255,255,255,0.13)', color:'#dbe7ff', stroke:'rgba(255,255,255,0.35)', fs: Math.round(bh*0.36)});
+  const ir = Math.max(19, W*0.058);
+  uiIcon('mute', W-ir*1.55, ir*1.75, ir, 'mute', !AU.muted);
+  ctx.restore();
+}
+
+/* ================= شاشة الإيقاف المؤقت ================= */
+function drawPause(){
+  ctx.save();
+  ctx.fillStyle='rgba(4,8,20,0.80)'; ctx.fillRect(0,0,W,H);
+  const pw = Math.min(W*0.84, 400), ph = Math.min(H*0.50, 470);
+  const px = CX-pw/2, py = H*0.5-ph/2;
+  ctx.fillStyle='rgba(16,22,38,0.97)';
+  ctx.beginPath(); ctx.roundRect(px,py,pw,ph,26); ctx.fill();
+  ctx.strokeStyle='rgba(255,217,138,0.55)'; ctx.lineWidth=2; ctx.stroke();
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.font='bold '+Math.round(Math.min(H*0.026, W*0.046))+'px Tahoma';
+  ctx.fillStyle='#ffd98a';
+  ctx.fillText('\u0627\u0644\u0644\u0639\u0628\u0629 \u0645\u062a\u0648\u0642\u0641\u0629', CX, py+ph*0.115);
+  ctx.font=Math.round(Math.min(H*0.017, W*0.030))+'px Tahoma';
+  ctx.fillStyle='rgba(255,255,255,0.65)';
+  ctx.fillText('\u0627\u0644\u0646\u0642\u0627\u0637 '+G.score+' \u00b7 '+Math.round(G.dist)+' \u0645', CX, py+ph*0.185);
+
+  const bw = pw*0.78, bh = Math.min(ph*0.125, 56), bx = CX-bw/2;
+  uiBtn('resume', bx, py+ph*0.27, bw, bh, '\u0643\u0645\u0651\u0644', {fs: Math.round(bh*0.46)});
+  uiBtn('restart', bx, py+ph*0.27+bh+ph*0.030, bw, bh*0.88, '\u0645\u0646 \u0627\u0644\u0623\u0648\u0644',
+        {fill:'rgba(255,255,255,0.13)', color:'#fff', stroke:'rgba(255,255,255,0.32)', fs: Math.round(bh*0.38)});
+
+  const tw = bw*0.48, th = bh*0.82, ty = py+ph*0.63;
+  uiBtn('mute', bx, ty, tw, th, AU.muted?'\u0627\u0644\u0635\u0648\u062a: \u0645\u0642\u0641\u0648\u0644':'\u0627\u0644\u0635\u0648\u062a: \u0634\u063a\u0627\u0644',
+        {fill: AU.muted?'rgba(255,255,255,0.10)':'rgba(126,240,176,0.92)', color: AU.muted?'#ffb3a6':'#0d1a12', fs: Math.round(th*0.36)});
+  uiBtn('vib', bx+tw+bw*0.04, ty, tw, th, AU.vib?'\u0627\u0644\u0627\u0647\u062a\u0632\u0627\u0632: \u0634\u063a\u0627\u0644':'\u0627\u0644\u0627\u0647\u062a\u0632\u0627\u0632: \u0645\u0642\u0641\u0648\u0644',
+        {fill: AU.vib?'rgba(126,240,176,0.92)':'rgba(255,255,255,0.10)', color: AU.vib?'#0d1a12':'#ffb3a6', fs: Math.round(th*0.34)});
+  uiBtn('home', bx, py+ph*0.80, bw, bh*0.86, '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629',
+        {fill:'rgba(255,255,255,0.10)', color:'#cfe0ff', stroke:'rgba(255,255,255,0.28)', fs: Math.round(bh*0.36)});
   ctx.restore();
 }
 
