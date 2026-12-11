@@ -59,6 +59,7 @@ const cv = document.getElementById('c');
 const ctx = cv.getContext('2d', { alpha:false });
 let W=0,H=0,DPR=1,CX=0,HY=0,PY=0,LW=0,BASE=0;
 
+const VERSION = 'v5';
 const K = 5.2;                      // depth falloff
 const D_FAR = 7.0;                  // spawn depth
 const sc = d => 1/(1+d*K);
@@ -450,7 +451,7 @@ const G = {
   lives:3, inv:0,
   shield:0, shieldOn:false, shieldHit:0, gedoT:0,
   cheerT:0, nextCheerAt:220, cheerPair:0,
-  stageStart:0, stageLen:800,
+  stageStart:0, stageLen:2500, overT:0,
   conf:[],
   obs:[], coins:[], props:[],
   spawnT:0, coinT:0, propT:0,
@@ -461,12 +462,12 @@ const G = {
 function reset(){
   stageIdx = 0; PAL = STAGES[0]; buildStatic();
   G.introT = 0; G.stageT = 0;
-  G.stageStart = 0; G.stageLen = 800;
+  G.stageStart = 0; G.stageLen = 2500;
   G.t=0; G.dist=0; G.score=0; G.speed=G.speedBase; G.lane=1; G.laneVis=1; G.lean=0;
   G.jumpT=0; G.slideT=0; G.lives=3; G.inv=0; G.shield=0; G.shieldOn=false; G.gedoT=0;
   G.cheerT=0; G.nextCheerAt=220; G.cheerPair=0; G.conf.length=0; G.bonus=0;
   G.obs.length=0; G.coins.length=0; G.props.length=0;
-  G.spawnT=0.6; G.coinT=0.8; G.propT=0; G.shake=0; G.flash=0; G.msg=''; G.msgT=0;
+  G.spawnT=0.6; G.coinT=0.8; G.propT=0; G.shake=0; G.flash=0; G.msg=''; G.msgT=0; G.overT=0;
 }
 
 /* ================= كائنات المسار ================= */
@@ -503,7 +504,10 @@ function onUp(x,y){
   if(!touchS) return;
   const dx = x-touchS.x, dy = y-touchS.y, dt = performance.now()-touchS.t;
   touchS = null;
-  if (G.state!=='run'){ if (dt<600) start(); return; }
+  if (G.state!=='run'){
+    if ((G.state==='ready' || (G.state==='over' && G.overT<=0)) && dt<600) start();
+    return;
+  }
   if (Math.abs(dx) < 26 && Math.abs(dy) < 26){
     // ضغطة: نطة سريعة لو مفيش حركة (اختياري)
     return;
@@ -534,7 +538,7 @@ cv.addEventListener('mouseup', e=>onUp(e.clientX,e.clientY));
 window.addEventListener('keydown', e=>{
   if (e.key==='ArrowLeft') { if(G.state==='run') move(-1); }
   else if (e.key==='ArrowRight'){ if(G.state==='run') move(1); }
-  else if (e.key==='ArrowUp' || e.key===' '){ if(G.state==='run') jump(); else start(); }
+  else if (e.key==='ArrowUp' || e.key===' '){ if(G.state==='run') jump(); else if(G.state==='ready'||(G.state==='over'&&G.overT<=0)) start(); }
   else if (e.key==='ArrowDown'){ if(G.state==='run') slide(); }
   if(e.key.startsWith('Arrow')||e.key===' ') e.preventDefault();
 });
@@ -552,7 +556,7 @@ function nextStage(){
   PAL = STAGES[stageIdx % STAGES.length];
   buildStatic();
   G.stageStart = G.dist;
-  G.stageLen = Math.min(2200, 800 + stageIdx*250);
+  G.stageLen = Math.min(6000, 2500 + stageIdx*500);
   G.nextCheerAt = G.dist + 220;
   G.state='run';
   G.speedBase = Math.min(19, G.speedBase + 1.2);
@@ -567,6 +571,7 @@ function stageDone(){
 function update(dt){
   G.t += dt;
   if (G.msgT>0) G.msgT -= dt;
+  if (G.state==='over' && G.overT>0) G.overT -= dt;
   if (G.flash>0) G.flash -= dt*1.6;
   if (G.shake>0) G.shake -= dt;
   if (G.cheerT>0) G.cheerT -= dt;
@@ -588,8 +593,8 @@ function update(dt){
   if (G.state!=='run') return;
 
   // سرعة تصعيدية
-  G.speed = G.speedBase + Math.min(16, G.dist*0.055);
-  const sp = 1;
+  G.speed = G.speedBase + Math.min(9, G.dist*0.012);
+  const sp = 0.70;                       // متر المسافة بيتراكم أبطأ من سرعة الرسم
   G.dist += G.speed*dt*sp;
   G.score = Math.floor(G.dist*3) + G.bonus;   // النقاط بس — مالهاش علاقة بنهاية المرحلة
   if (G.dist - G.stageStart >= G.stageLen){ stageDone(); }
@@ -623,7 +628,7 @@ function update(dt){
   G.spawnT -= dt*sp; G.coinT -= dt*sp; G.propT -= dt*sp;
   if (G.spawnT<=0){
     spawnObstacle();
-    const gap = Math.max(0.55, 1.35 - G.dist*0.0016);
+    const gap = Math.max(0.60, 1.35 - G.dist*0.0009);
     G.spawnT = gap*(0.8+Math.random()*0.6);
   }
   if (G.coinT<=0){ spawnCoins(); G.coinT = 1.5+Math.random()*1.4; }
@@ -681,7 +686,7 @@ function update(dt){
 G.bonus = 0;
 
 function gameOver(){
-  G.state='over';
+  G.state='over'; G.overT = 0.9;
   if (G.score > G.best){ G.best = G.score; LS.set('moaz3_best', String(G.best)); }
   beep(300,80,0.5,'sawtooth',0.2);
 }
@@ -835,6 +840,12 @@ function render(){
     ctx.fillRect(0,0,W,H);
   }
   if (G.msgT>0) drawMsg();
+
+  ctx.save();
+  ctx.globalAlpha=0.5; ctx.textAlign='left'; ctx.textBaseline='bottom';
+  ctx.font=Math.round(H*0.0125)+'px Tahoma'; ctx.fillStyle='#fff';
+  ctx.fillText(VERSION, W*0.028, H - H*0.010);
+  ctx.restore();
 
   if (G.state==='ready') drawReady();
   if (G.state==='over') drawOver();
@@ -1085,7 +1096,7 @@ function drawHUD(){
   ctx.textAlign='center'; ctx.textBaseline='top';
   ctx.font='bold '+Math.round(H*0.0155)+'px Tahoma';
   ctx.fillStyle='rgba(255,255,255,0.92)';
-  ctx.fillText(Math.round(G.dist-G.stageStart)+' / '+G.stageLen+' م', CX, py+ph+H*0.007);
+  ctx.fillText(Math.round(G.dist-G.stageStart)+' / '+G.stageLen+' م · الإجمالي '+Math.round(G.dist)+' م', CX, py+ph+H*0.007);
   ctx.restore();
 }
 
